@@ -1,0 +1,34 @@
+AVISOS
+
+OBS1:
+No IR do LLVM, não há necessidade de criar temporarios para armazenar
+literais; é possível usa-los diretamente nas operações sem que estejam
+armazenados na memoria (o que por sua vez é feito por meio da operação alloca).
+
+No entanto, foi uma escolha minha carregar os literais também na memória. Isso
+permitiu simplificar bruscamente o código, porque não é necessário descobrir
+de alguma forma se o valor em questão está armazenado em registrador ou em
+memória. Isso teve implicações visíveis ao implementar os nós da AST de
+conversão e de IF/WHILE. Nesse sentido, o backend feito REQUER que qualquer
+valor a ser usado seja carregado em um pointer criado pela operação 'alloca'.
+Isso aumenta o número de temporários, mas traz simplificações para o código.
+
+> errata: não sei se essa foi uma escolha boa pra ser sincero :'), mas de fato
+> trouxe alguns beneficios enquanto eu escrevia as partes do backend que fiz
+> referência no texto acima. O código talvez ficou mais complicado do que deveria!
+
+OBS2:
+não é necessário converter explicitamente um valor i32 para i1 antes de
+executar um br, basta dizer que o valor em questão é i1
+
+COMENTÁRIOS ALEATÓRIOS
+O fato de eu ter pulado a etapa de escrita do interpretador fez com que muitos
+bugs que antes teriam sido descobertos nessa etapa fossem descobertos na etapa
+seguinte (do backend com LLVM). Isso fez com que eu tivesse de fazer mais
+mudanças do que seriam necessárias no arquivo 'parser.y'. Isso foi
+especialmente ruim porque dificultou a detecção de bugs na etapa do backend,
+visto que não se sabia a princípio se o problema estaria na implementação do
+código em si do backend ou se estaria no código do parser.y. Felizmente foi
+possível chegar a causa raiz dos problemas por meio de uma depuração cautelosa
+e demorada, que no fim das contas foi mais cansativa e tomou mais tempo do que
+deveria, do que se o interpretador tivesse sido feito.
