@@ -9,8 +9,8 @@ yfile := $(srcdir)/src/parser.y
 src := $(wildcard $(srcdir)/src/*/*.c)
 lib := $(wildcard $(srcdir)/lib/*/*.h)
 
-testcase := tests
-testfile := tests/OK/ast/block1.c
+testcase := tests/db
+testfile := tests/db/OK/ast/block1.c
 
 ##############################################
 
@@ -113,7 +113,7 @@ val:
 
 
 test: clean all
-	@./test.sh -p./$(parsername) $(testcase)
+	@./tests/test.sh -p./$(parsername) $(testcase)
 
 clean:
 	@rm -f $(parsername)
