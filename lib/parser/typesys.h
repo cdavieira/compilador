@@ -3,16 +3,16 @@
 #include "types/Type.h"
 
 typedef enum Conversion {
-    CONV_I2F,
-    CONV_I2C,
-    CONV_C2I,
-    CONV_C2F,
-    CONV_F2I,
-    CONV_F2C,
-    CONV_NONE,
+  CONV_I2F,
+  CONV_I2C,
+  CONV_C2I,
+  CONV_C2F,
+  CONV_F2I,
+  CONV_F2C,
+  CONV_NONE,
 } Conversion;
 
-typedef struct TypeData{
+typedef struct TypeData {
   enum Type type;
   Conversion left;
   Conversion right;
